@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bolt Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Listening State -->
+    <div id="listening-view" class="listening-state">
+      <div id="listening-indicator" class="listening-indicator hidden">🎤</div>
+      <div class="status" id="status">Tell me what to do.</div>
+      <div class="instruction">Press Alt + Shift + A to record for 2.5 seconds</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-tab="voice">Voice</div>
+      <div class="tab" data-tab="commands">Commands</div>
+    </div>
+
+    <!-- Voice Tab Content -->
+    <div id="voice-tab" class="tab-content active">
+      <div class="voice-tab-content">
+        <p>Ready to listen for your voice commands!</p>
+        <div id="last-command" class="instruction" style="margin-top: 15px;"></div>
+      </div>
+    </div>
+
+    <!-- Commands Tab Content -->
+    <div id="commands-tab" class="tab-content">
+      <!-- Add New Command -->
+      <div class="add-command">
+        <div class="input-group">
+          <label for="command-phrase">Voice Command:</label>
+          <input type="text" id="command-phrase" placeholder="e.g., open youtube" />
+        </div>
+        <div class="input-group">
+          <label for="command-url">Website URL:</label>
+          <input type="text" id="command-url" placeholder="e.g., https://youtube.com" />
+        </div>
+        <button id="add-command-btn" class="add-btn">Add Command</button>
+      </div>
+
+      <!-- Commands List -->
+      <div class="commands-list" id="commands-list">
+        <div class="empty-state" id="empty-state">
+          No commands yet. Add your first command above!
+        </div>
+      </div>
+
+      <!-- Import/Export -->
+      <div class="import-export">
+        <div class="import-export-buttons">
+          <button id="export-btn" class="export-btn">Export Commands</button>
+          <button id="import-btn" class="import-btn">Import Commands</button>
+        </div>
+        <input type="file" id="file-input" class="file-input" accept=".json" />
+        <div id="success-message" class="success-message"></div>
+        <div id="error-message" class="error-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recording Popup -->
+  <div id="recording-popup">
+    <div class="recording-content">
+      <div class="recording-icon">🎤</div>
+      <div class="recording-text">Recording...</div>
+      <div class="recording-timer">0:00</div>
+    </div>
+  </div>
+
+  <script src="bolt.js"></script>
+</body>
+</html>
